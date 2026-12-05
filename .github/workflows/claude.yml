@@ -82,7 +82,7 @@ jobs:
         # mise.toml / mise.lock の版で uv・task などを入れる (ランナーには無い)。mise.toml が無ければ mise だけが入る。
         # 失敗しても Claude が自分で入れられるため、止めない
         continue-on-error: true
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78  # v5.3.0
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4  # v5.4.0
 
       - name: Run Claude Code
         uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c  # v1.0.290
