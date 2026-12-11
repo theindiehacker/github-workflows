@@ -92,7 +92,7 @@ terraform -chdir=terraform/github apply
 
 ### 🛡️ 脆弱性・IaC 設定ミス検知
 
-`security.yml` は次を検査する。常に動くのは `scan` の job だけで、PR のコードは実行しない（イメージのビルドは `scan-image` の job で行う）。
+`security.yml` は次を検査する。`scan` の job だけで動き、PR のコードは実行しない。
 
 | 検査 | 内容 |
 |:----|:----|
@@ -100,7 +100,7 @@ terraform -chdir=terraform/github apply
 | ghalint | ワークフローのセキュリティポリシー（permissions 未設定・action の SHA 未固定など）。ワークフローを変更したときだけ |
 | zizmor | GitHub Actions の設定の脆弱性（severity HIGH 以上）。ワークフロー・action 定義などを変更したときだけ |
 | Semgrep | アプリケーションコード（ルールセット `r/all` と Next.js・Python・MCP 向けの自作ルール `.github/actions/semgrep/rules/`・severity ERROR。全 repo で外すルールは `semgrep.sh` の `--exclude-rule`）。repo 全体を検査するため、既存の検出も直すか `.semgrepignore` で抑制するまで失敗する |
-| Trivy | 依存パッケージの脆弱性と IaC の設定ミス（MEDIUM 以上・修正版があるもの）、Dockerfile からビルドしたイメージの脆弱性。Renovate の PR は報告だけで失敗しない |
+| Trivy | 依存パッケージの脆弱性と IaC の設定ミス（MEDIUM 以上・修正版があるもの）。Renovate の PR は報告だけで失敗しない |
 
 ### ✏️ スタイルチェック
 
