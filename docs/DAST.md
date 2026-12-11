@@ -62,7 +62,7 @@ ZAP は公式イメージ（`ghcr.io/zaproxy/zaproxy:stable`）を digest 固定
 
 ## 4. 🏗️ 設計
 ### 4.1 全体像
-Trivy などと同じく、github-workflows の**必須ワークフロー**で全 repo に強制する。必須ワークフローは inputs を受け取れないため、起動方法とスキャン対象は repo の `.github/dast.yml` で渡す（Trivy の `.github/trivy-image.yml` と同じ方式）。
+Trivy などと同じく、github-workflows の**必須ワークフロー**で全 repo に強制する。必須ワークフローは inputs を受け取れないため、起動方法とスキャン対象は repo の `.github/dast.yml` で渡す。
 
 ```mermaid
 flowchart LR

@@ -86,7 +86,7 @@ resource "github_organization_ruleset" "pull_request_approval" {
   }
 }
 
-# シークレット・GitHub Actions の設定・アプリケーションコード・依存パッケージと IaC・イメージの検査（security.yml）
+# シークレット・GitHub Actions の設定・アプリケーションコード・依存パッケージと IaC の検査（security.yml）
 resource "github_organization_ruleset" "security_scan" {
   name        = "🛡️ 脆弱性・IaC 設定ミス検知"
   target      = "branch"
